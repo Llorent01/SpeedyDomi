@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpeedyDomi — Gestión inteligente de reservas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     TOAST CONTAINER
+═══════════════════════════════════════════════ -->
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- ═══════════════════════════════════════════════
+     LANDING PAGE
+═══════════════════════════════════════════════ -->
+<div id="page-landing" class="page active">
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" onclick="showPage('landing')">
+        <span class="logo-icon">⚡</span>
+        <span>SpeedyDomi</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" class="nav-link">Funciones</a>
+        <a href="#stats" class="nav-link">Estadísticas</a>
+        <a href="#testimonials" class="nav-link">Testimonios</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-ghost" onclick="showPage('login')">Iniciar sesión</button>
+        <button class="btn btn-primary" onclick="showPage('register')">Comenzar gratis</button>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+      <div class="hero-grid"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="badge-dot"></span>
+        Plataforma #1 para restaurantes en LATAM
+      </div>
+      <h1 class="hero-title reveal reveal-delay-1">
+        Gestión inteligente<br />
+        <span class="gradient-text">de reservas</span>
+      </h1>
+      <p class="hero-subtitle reveal reveal-delay-2">
+        SpeedyDomi transforma la manera en que tu restaurante maneja reservas.<br />
+        Más eficiencia, menos caos, clientes felices.
+      </p>
+      <div class="hero-actions reveal reveal-delay-3">
+        <button class="btn btn-primary btn-lg" onclick="showPage('register')">
+          Empezar ahora — gratis
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="btn btn-outline btn-lg" onclick="showPage('login')">
+          Ver demo en vivo
+        </button>
+      </div>
+      <div class="hero-meta reveal reveal-delay-4">
+        <div class="meta-item">
+          <strong>2,400+</strong>
+          <span>Restaurantes activos</span>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-item">
+          <strong>98%</strong>
+          <span>Satisfacción</span>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-item">
+          <strong>0 setup</strong>
+          <span>Listo en minutos</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual reveal reveal-delay-2">
+      <div class="dashboard-preview">
+        <div class="preview-header">
+          <div class="preview-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="preview-title">SpeedyDomi Dashboard</span>
+        </div>
+        <div class="preview-body">
+          <div class="preview-stat">
+            <div class="pstat-value" data-count="34">0</div>
+            <div class="pstat-label">Reservas hoy</div>
+            <div class="pstat-bar"><div class="pstat-fill" style="width:78%"></div></div>
+          </div>
+          <div class="preview-stat">
+            <div class="pstat-value" data-count="12">0</div>
+            <div class="pstat-label">Mesas activas</div>
+            <div class="pstat-bar"><div class="pstat-fill" style="width:60%"></div></div>
+          </div>
+          <div class="preview-stat">
+            <div class="pstat-value" data-count="96">0</div>
+            <div class="pstat-label">% ocupación</div>
+            <div class="pstat-bar"><div class="pstat-fill" style="width:96%"></div></div>
+          </div>
+          <div class="preview-tables">
+            <div class="ptable occupied">T1 <span>●</span></div>
+            <div class="ptable occupied">T2 <span>●</span></div>
+            <div class="ptable free">T3 <span>○</span></div>
+            <div class="ptable occupied">T4 <span>●</span></div>
+            <div class="ptable reserved">T5 <span>◐</span></div>
+            <div class="ptable free">T6 <span>○</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <span class="section-tag">Funcionalidades</span>
+        <h2 class="section-title">Todo lo que necesitas,<br /><span class="gradient-text">en un solo lugar</span></h2>
+        <p class="section-subtitle">Diseñado para restaurantes modernos que buscan eficiencia sin complicaciones.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">📅</div>
+          <h3>Reservas en tiempo real</h3>
+          <p>Gestiona disponibilidad al instante. Sin doble booking, sin errores manuales.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon">🗺️</div>
+          <h3>Mapa de mesas</h3>
+          <p>Visualiza tu salón completo. Asigna y reorganiza con un clic.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon">🔔</div>
+          <h3>Notificaciones inteligentes</h3>
+          <p>Alertas automáticas para el equipo y confirmaciones para los clientes.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-icon">📊</div>
+          <h3>Analíticas avanzadas</h3>
+          <p>Reportes de ocupación, horas pico y clientes frecuentes en un dashboard elegante.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">👥</div>
+          <h3>Roles diferenciados</h3>
+          <p>Permisos separados para administradores y clientes. Control total de acceso.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon">⚡</div>
+          <h3>Setup en minutos</h3>
+          <p>Sin instalaciones. Accede desde cualquier dispositivo. 100% en la nube.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats-section" id="stats">
+    <div class="stats-bg"></div>
+    <div class="section-inner">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-number" data-target="2400">0</div>
+          <div class="stat-label">Restaurantes activos</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-1">
+          <div class="stat-number" data-target="98">0</div>
+          <div class="stat-suffix">%</div>
+          <div class="stat-label">Tasa de satisfacción</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <div class="stat-number" data-target="150000">0</div>
+          <div class="stat-label">Reservas gestionadas</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <div class="stat-number" data-target="4">0</div>
+          <div class="stat-suffix">min</div>
+          <div class="stat-label">Tiempo de setup</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-inner">
+      <div class="section-header reveal">
+        <span class="section-tag">Testimonios</span>
+        <h2 class="section-title">Lo que dicen<br /><span class="gradient-text">nuestros clientes</span></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>"SpeedyDomi cambió completamente cómo manejamos las reservas. Antes era un caos de llamadas y papeles. Ahora todo fluye perfecto."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MR</div>
+            <div>
+              <strong>María Rodríguez</strong>
+              <span>Propietaria, Restaurante La Paloma</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>"El panel de administración es increíblemente intuitivo. Mi equipo lo dominó en menos de una hora. Altamente recomendado."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">CL</div>
+            <div>
+              <strong>Carlos López</strong>
+              <span>Gerente, Bistró 1847</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-stars">★★★★★</div>
+          <p>"Las analíticas nos ayudaron a identificar horas pico que no conocíamos. Aumentamos ingresos un 23% en el primer mes."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SG</div>
+            <div>
+              <strong>Sofía García</strong>
+              <span>Directora, Grupo Gastronómico SG</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section reveal">
+    <div class="cta-orb"></div>
+    <div class="section-inner">
+      <h2 class="cta-title">¿Listo para transformar<br /><span class="gradient-text">tu restaurante?</span></h2>
+      <p class="cta-subtitle">Únete a más de 2,400 restaurantes que ya usan SpeedyDomi.</p>
+      <div class="cta-actions">
+        <button class="btn btn-primary btn-lg" onclick="showPage('register')">Crear cuenta gratis</button>
+        <button class="btn btn-ghost btn-lg" onclick="demoLogin()">Acceso demo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" onclick="showPage('landing')">
+          <span class="logo-icon">⚡</span>
+          <span>SpeedyDomi</span>
+        </a>
+        <p>Gestión inteligente de reservas para restaurantes modernos.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Producto</h4>
+          <a href="#">Funciones</a>
+          <a href="#">Precios</a>
+          <a href="#">Integraciones</a>
+        </div>
+        <div class="footer-col">
+          <h4>Empresa</h4>
+          <a href="#">Nosotros</a>
+          <a href="#">Blog</a>
+          <a href="#">Contacto</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacidad</a>
+          <a href="#">Términos</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 SpeedyDomi. Todos los derechos reservados.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     LOGIN PAGE
+═══════════════════════════════════════════════ -->
+<div id="page-login" class="page">
+  <div class="auth-layout">
+    <div class="auth-visual">
+      <div class="auth-orb orb-1"></div>
+      <div class="auth-orb orb-2"></div>
+      <div class="auth-brand">
+        <span class="logo-icon">⚡</span>
+        <h2>SpeedyDomi</h2>
+        <p>Gestión inteligente de reservas</p>
+      </div>
+      <div class="auth-testimonial">
+        <p>"La mejor decisión que tomé para mi restaurante fue elegir SpeedyDomi."</p>
+        <div class="auth-tauthor">
+          <div class="author-avatar small">JM</div>
+          <span>Jorge Martínez — Chef & Propietario</span>
+        </div>
+      </div>
+    </div>
+    <div class="auth-form-side">
+      <div class="auth-form-container">
+        <a href="#" class="back-link" onclick="showPage('landing')">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Volver al inicio
+        </a>
+        <h1 class="auth-title">Bienvenido de vuelta</h1>
+        <p class="auth-subtitle">Ingresa tus credenciales para continuar</p>
+
+        <form class="auth-form" id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label class="form-label">Correo electrónico</label>
+            <div class="input-wrapper">
+              <span class="input-icon">✉</span>
+              <input type="email" id="login-email" class="form-input" placeholder="tu@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contraseña</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="login-password" class="form-input" placeholder="Tu contraseña" required />
+              <button type="button" class="toggle-password" onclick="togglePassword('login-password', this)">👁</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember-me" />
+              <span class="checkmark"></span>
+              Recordarme
+            </label>
+            <a href="#" class="link-subtle">¿Olvidaste tu contraseña?</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="login-btn">
+            <span class="btn-text">Iniciar sesión</span>
+            <span class="btn-loader hidden"></span>
+          </button>
+        </form>
+
+        <div class="auth-divider"><span>o acceso rápido demo</span></div>
+        <div class="demo-buttons">
+          <button class="btn btn-outline" onclick="quickLogin('cliente')">👤 Demo Cliente</button>
+          <button class="btn btn-outline" onclick="quickLogin('admin')">🛡 Demo Admin</button>
+        </div>
+        <p class="auth-switch">¿No tienes cuenta? <a href="#" onclick="showPage('register')">Regístrate gratis</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     REGISTER PAGE
+═══════════════════════════════════════════════ -->
+<div id="page-register" class="page">
+  <div class="auth-layout">
+    <div class="auth-visual">
+      <div class="auth-orb orb-1"></div>
+      <div class="auth-orb orb-2"></div>
+      <div class="auth-brand">
+        <span class="logo-icon">⚡</span>
+        <h2>SpeedyDomi</h2>
+        <p>Empieza en menos de 2 minutos</p>
+      </div>
+      <ul class="auth-features-list">
+        <li><span class="check">✓</span> Configuración sin costo</li>
+        <li><span class="check">✓</span> Sin tarjeta de crédito</li>
+        <li><span class="check">✓</span> Soporte incluido</li>
+        <li><span class="check">✓</span> Cancela cuando quieras</li>
+      </ul>
+    </div>
+    <div class="auth-form-side">
+      <div class="auth-form-container">
+        <a href="#" class="back-link" onclick="showPage('landing')">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Volver al inicio
+        </a>
+        <h1 class="auth-title">Crear tu cuenta</h1>
+        <p class="auth-subtitle">Únete a más de 2,400 restaurantes</p>
+
+        <form class="auth-form" id="register-form" onsubmit="handleRegister(event)">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label">Nombre completo</label>
+              <div class="input-wrapper">
+                <span class="input-icon">👤</span>
+                <input type="text" id="reg-name" class="form-input" placeholder="Juan García" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Teléfono</label>
+              <div class="input-wrapper">
+                <span class="input-icon">📱</span>
+                <input type="tel" id="reg-phone" class="form-input" placeholder="+57 300 000 0000" required />
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Correo electrónico</label>
+            <div class="input-wrapper">
+              <span class="input-icon">✉</span>
+              <input type="email" id="reg-email" class="form-input" placeholder="tu@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Contraseña</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="reg-password" class="form-input" placeholder="Mínimo 8 caracteres" required oninput="checkPasswordStrength(this.value)" />
+              <button type="button" class="toggle-password" onclick="togglePassword('reg-password', this)">👁</button>
+            </div>
+            <div class="password-strength" id="password-strength">
+              <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+              <span id="strength-text">Escribe una contraseña</span>
+            </div>
+          </div>
+          <label class="checkbox-label">
+            <input type="checkbox" id="terms" required />
+            <span class="checkmark"></span>
+            Acepto los <a href="#" class="link-accent">Términos de Servicio</a> y <a href="#" class="link-accent">Política de Privacidad</a>
+          </label>
+          <button type="submit" class="btn btn-primary btn-full" id="register-btn">
+            <span class="btn-text">Crear cuenta gratis</span>
+            <span class="btn-loader hidden"></span>
+          </button>
+        </form>
+        <p class="auth-switch">¿Ya tienes cuenta? <a href="#" onclick="showPage('login')">Inicia sesión</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     CLIENT DASHBOARD
+═══════════════════════════════════════════════ -->
+<div id="page-dashboard-client" class="page">
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="client-sidebar">
+      <div class="sidebar-header">
+        <span class="logo-icon">⚡</span>
+        <span class="sidebar-brand">SpeedyDomi</span>
+        <button class="sidebar-close" onclick="toggleSidebar('client-sidebar')">✕</button>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="client-avatar">JG</div>
+        <div>
+          <div class="user-name" id="client-name">Juan García</div>
+          <div class="user-role">Cliente</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-tab="availability" onclick="switchTab(this, 'client')">
+          <span class="nav-item-icon">🔍</span>
+          <span>Disponibilidad</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="new-reservation" onclick="switchTab(this, 'client')">
+          <span class="nav-item-icon">➕</span>
+          <span>Nueva reserva</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="my-reservations" onclick="switchTab(this, 'client')">
+          <span class="nav-item-icon">📋</span>
+          <span>Mis reservas</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="history" onclick="switchTab(this, 'client')">
+          <span class="nav-item-icon">📅</span>
+          <span>Historial</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-full" onclick="logout()">
+          <span>🚪</span> Cerrar sesión
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" onclick="toggleSidebar('client-sidebar')">☰</button>
+        <div class="topbar-left">
+          <h2 class="topbar-title" id="client-page-title">Disponibilidad</h2>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-date" id="topbar-date"></div>
+          <div class="topbar-avatar" id="topbar-avatar">JG</div>
+        </div>
+      </header>
+
+      <!-- Tab: Availability -->
+      <div class="tab-content active" id="tab-availability">
+        <div class="content-header">
+          <h3>Mesas disponibles</h3>
+          <p>Selecciona una fecha para ver disponibilidad en tiempo real</p>
+        </div>
+        <div class="availability-filters">
+          <div class="filter-group">
+            <label>Fecha</label>
+            <input type="date" id="avail-date" class="form-input compact" onchange="loadAvailability()" />
+          </div>
+          <div class="filter-group">
+            <label>Hora</label>
+            <select id="avail-time" class="form-input compact" onchange="loadAvailability()">
+              <option value="">Todas</option>
+              <option value="12:00">12:00 PM</option>
+              <option value="13:00">1:00 PM</option>
+              <option value="14:00">2:00 PM</option>
+              <option value="19:00">7:00 PM</option>
+              <option value="20:00">8:00 PM</option>
+              <option value="21:00">9:00 PM</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Personas</label>
+            <select id="avail-guests" class="form-input compact" onchange="loadAvailability()">
+              <option value="">Cualquiera</option>
+              <option value="2">2 personas</option>
+              <option value="4">4 personas</option>
+              <option value="6">6 personas</option>
+              <option value="8">8+ personas</option>
+            </select>
+          </div>
+        </div>
+        <div class="tables-legend">
+          <span class="legend-item"><span class="legend-dot free"></span> Disponible</span>
+          <span class="legend-item"><span class="legend-dot occupied"></span> Ocupada</span>
+          <span class="legend-item"><span class="legend-dot reserved"></span> Reservada</span>
+        </div>
+        <div class="tables-grid" id="tables-grid-client">
+          <!-- Generated by JS -->
+        </div>
+      </div>
+
+      <!-- Tab: New Reservation -->
+      <div class="tab-content" id="tab-new-reservation">
+        <div class="content-header">
+          <h3>Nueva reserva</h3>
+          <p>Completa el formulario para reservar tu mesa</p>
+        </div>
+        <div class="form-card">
+          <form id="reservation-form" onsubmit="handleNewReservation(event)">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label">Fecha</label>
+                <input type="date" id="res-date" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Hora</label>
+                <select id="res-time" class="form-input" required>
+                  <option value="">Seleccionar hora</option>
+                  <option value="12:00">12:00 PM</option>
+                  <option value="13:00">1:00 PM</option>
+                  <option value="14:00">2:00 PM</option>
+                  <option value="19:00">7:00 PM</option>
+                  <option value="20:00">8:00 PM</option>
+                  <option value="21:00">9:00 PM</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label">Número de personas</label>
+                <select id="res-guests" class="form-input" required onchange="filterTablesByGuests()">
+                  <option value="">Seleccionar</option>
+                  <option value="1">1 persona</option>
+                  <option value="2">2 personas</option>
+                  <option value="3">3 personas</option>
+                  <option value="4">4 personas</option>
+                  <option value="5">5 personas</option>
+                  <option value="6">6 personas</option>
+                  <option value="8">8 personas</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mesa</label>
+                <select id="res-table" class="form-input" required>
+                  <option value="">Seleccionar mesa</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Observaciones especiales</label>
+              <textarea id="res-notes" class="form-input" rows="3" placeholder="Alergias, ocasión especial, preferencias..."></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                Confirmar reserva
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tab: My Reservations -->
+      <div class="tab-content" id="tab-my-reservations">
+        <div class="content-header">
+          <h3>Mis reservas</h3>
+          <p>Gestiona tus reservas activas</p>
+        </div>
+        <div id="my-reservations-list"></div>
+      </div>
+
+      <!-- Tab: History -->
+      <div class="tab-content" id="tab-history">
+        <div class="content-header">
+          <h3>Historial</h3>
+          <p>Registro completo de tus reservas</p>
+        </div>
+        <div class="history-filters">
+          <select id="history-filter" class="form-input compact" onchange="renderHistory()">
+            <option value="all">Todos los estados</option>
+            <option value="confirmed">Confirmadas</option>
+            <option value="cancelled">Canceladas</option>
+            <option value="completed">Completadas</option>
+          </select>
+        </div>
+        <div id="history-list"></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     ADMIN DASHBOARD
+═══════════════════════════════════════════════ -->
+<div id="page-dashboard-admin" class="page">
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-header">
+        <span class="logo-icon">⚡</span>
+        <span class="sidebar-brand">SpeedyDomi</span>
+        <button class="sidebar-close" onclick="toggleSidebar('admin-sidebar')">✕</button>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar admin" id="admin-avatar">AD</div>
+        <div>
+          <div class="user-name" id="admin-name">Administrador</div>
+          <div class="user-role admin-role">🛡 Admin</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-tab="admin-overview" onclick="switchTab(this, 'admin')">
+          <span class="nav-item-icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="admin-reservations" onclick="switchTab(this, 'admin')">
+          <span class="nav-item-icon">📋</span>
+          <span>Reservas</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="admin-tables" onclick="switchTab(this, 'admin')">
+          <span class="nav-item-icon">🪑</span>
+          <span>Mesas</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="admin-analytics" onclick="switchTab(this, 'admin')">
+          <span class="nav-item-icon">📈</span>
+          <span>Analíticas</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-full" onclick="logout()">
+          <span>🚪</span> Cerrar sesión
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" onclick="toggleSidebar('admin-sidebar')">☰</button>
+        <div class="topbar-left">
+          <h2 class="topbar-title" id="admin-page-title">Dashboard</h2>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-date"></div>
+          <div class="admin-badge">Admin</div>
+          <div class="topbar-avatar admin" id="admin-topbar-avatar">AD</div>
+        </div>
+      </header>
+
+      <!-- Tab: Overview -->
+      <div class="tab-content active" id="tab-admin-overview">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon">📅</div>
+            <div class="kpi-body">
+              <div class="kpi-value" id="kpi-today">0</div>
+              <div class="kpi-label">Reservas hoy</div>
+              <div class="kpi-trend up">↑ 12% vs ayer</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">📆</div>
+            <div class="kpi-body">
+              <div class="kpi-value" id="kpi-week">0</div>
+              <div class="kpi-label">Esta semana</div>
+              <div class="kpi-trend up">↑ 8% vs semana pasada</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">🪑</div>
+            <div class="kpi-body">
+              <div class="kpi-value" id="kpi-tables">0</div>
+              <div class="kpi-label">Mesas activas</div>
+              <div class="kpi-trend neutral">— Sin cambios</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon">👥</div>
+            <div class="kpi-body">
+              <div class="kpi-value" id="kpi-clients">0</div>
+              <div class="kpi-label">Clientes únicos</div>
+              <div class="kpi-trend up">↑ 5% este mes</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <div class="card">
+            <div class="card-header">
+              <h4>Reservas recientes</h4>
+              <button class="btn btn-ghost btn-sm" onclick="switchToAdminTab('admin-reservations')">Ver todas</button>
+            </div>
+            <div class="card-body" id="recent-reservations-overview"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h4>Estado de mesas</h4>
+            </div>
+            <div class="card-body">
+              <div class="tables-mini-grid" id="tables-mini"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Admin Reservations -->
+      <div class="tab-content" id="tab-admin-reservations">
+        <div class="content-header-row">
+          <div>
+            <h3>Gestión de reservas</h3>
+            <p>Administra todas las reservas del sistema</p>
+          </div>
+          <div class="header-filters">
+            <select id="admin-res-filter" class="form-input compact" onchange="renderAdminReservations()">
+              <option value="all">Todos</option>
+              <option value="confirmed">Confirmadas</option>
+              <option value="pending">Pendientes</option>
+              <option value="cancelled">Canceladas</option>
+            </select>
+          </div>
+        </div>
+        <div id="admin-reservations-list"></div>
+      </div>
+
+      <!-- Tab: Admin Tables -->
+      <div class="tab-content" id="tab-admin-tables">
+        <div class="content-header-row">
+          <div>
+            <h3>Gestión de mesas</h3>
+            <p>Configura la distribución de tu salón</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openTableModal()">
+            ➕ Nueva mesa
+          </button>
+        </div>
+        <div class="tables-admin-grid" id="tables-admin-grid"></div>
+      </div>
+
+      <!-- Tab: Analytics -->
+      <div class="tab-content" id="tab-admin-analytics">
+        <div class="content-header">
+          <h3>Analíticas</h3>
+          <p>Métricas clave de rendimiento de tu restaurante</p>
+        </div>
+        <div class="analytics-grid">
+          <div class="card chart-card">
+            <div class="card-header"><h4>Reservas por día (semana actual)</h4></div>
+            <div class="card-body"><canvas id="chart-weekly" width="600" height="220"></canvas></div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-header"><h4>Horas pico</h4></div>
+            <div class="card-body"><canvas id="chart-hours" width="600" height="220"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h4>Clientes frecuentes</h4></div>
+            <div class="card-body" id="frequent-clients"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h4>Métricas del mes</h4></div>
+            <div class="card-body" id="month-metrics"></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     MODALS
+═══════════════════════════════════════════════ -->
+
+<!-- Cancel Reservation Modal -->
+<div class="modal-overlay" id="modal-cancel" onclick="closeModal('modal-cancel')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-icon warning">⚠️</div>
+    <h3 class="modal-title">Cancelar reserva</h3>
+    <p class="modal-text">¿Estás seguro de que deseas cancelar esta reserva? Esta acción no se puede deshacer.</p>
+    <input type="hidden" id="cancel-res-id" />
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-cancel')">Mantener reserva</button>
+      <button class="btn btn-danger" onclick="confirmCancel()">Sí, cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Reservation Modal -->
+<div class="modal-overlay" id="modal-edit" onclick="closeModal('modal-edit')">
+  <div class="modal modal-lg" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 class="modal-title">Modificar reserva</h3>
+      <button class="modal-close" onclick="closeModal('modal-edit')">✕</button>
+    </div>
+    <form id="edit-res-form" onsubmit="confirmEdit(event)">
+      <input type="hidden" id="edit-res-id" />
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Fecha</label>
+          <input type="date" id="edit-date" class="form-input" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Hora</label>
+          <select id="edit-time" class="form-input" required>
+            <option value="12:00">12:00 PM</option>
+            <option value="13:00">1:00 PM</option>
+            <option value="14:00">2:00 PM</option>
+            <option value="19:00">7:00 PM</option>
+            <option value="20:00">8:00 PM</option>
+            <option value="21:00">9:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Observaciones</label>
+        <textarea id="edit-notes" class="form-input" rows="3"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('modal-edit')">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Table Modal (Admin) -->
+<div class="modal-overlay" id="modal-table" onclick="closeModal('modal-table')">
+  <div class="modal modal-lg" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 class="modal-title" id="table-modal-title">Nueva mesa</h3>
+      <button class="modal-close" onclick="closeModal('modal-table')">✕</button>
+    </div>
+    <form id="table-form" onsubmit="saveTable(event)">
+      <input type="hidden" id="table-id" />
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Número de mesa</label>
+          <input type="number" id="table-number" class="form-input" placeholder="Ej: 7" required min="1" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Capacidad</label>
+          <select id="table-capacity" class="form-input" required>
+            <option value="2">2 personas</option>
+            <option value="4">4 personas</option>
+            <option value="6">6 personas</option>
+            <option value="8">8 personas</option>
+            <option value="10">10 personas</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Ubicación</label>
+          <select id="table-location" class="form-input" required>
+            <option value="Interior">Interior</option>
+            <option value="Terraza">Terraza</option>
+            <option value="VIP">VIP</option>
+            <option value="Bar">Bar</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Estado</label>
+          <select id="table-status" class="form-input" required>
+            <option value="free">Disponible</option>
+            <option value="occupied">Ocupada</option>
+            <option value="reserved">Reservada</option>
+            <option value="maintenance">Mantenimiento</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('modal-table')">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar mesa</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Admin Reassign Modal -->
+<div class="modal-overlay" id="modal-reassign" onclick="closeModal('modal-reassign')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 class="modal-title">Reasignar mesa</h3>
+      <button class="modal-close" onclick="closeModal('modal-reassign')">✕</button>
+    </div>
+    <input type="hidden" id="reassign-res-id" />
+    <div class="form-group">
+      <label class="form-label">Seleccionar nueva mesa</label>
+      <select id="reassign-table" class="form-input">
+        <!-- Generated by JS -->
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-reassign')">Cancelar</button>
+      <button class="btn btn-primary" onclick="confirmReassign()">Reasignar</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
