@@ -293,6 +293,47 @@
 </div>
 
 <!-- ═══════════════════════════════════════════════
+     RESTAURANTS PAGE
+═══════════════════════════════════════════════ -->
+<div id="page-restaurants" class="page">
+  <div class="restaurants-layout">
+    <!-- Topbar -->
+    <header class="restaurants-topbar">
+      <a href="#" class="nav-logo" onclick="showPage('landing')">
+        <span class="logo-icon">⚡</span>
+        <span>SpeedyDomi</span>
+      </a>
+      <div class="restaurants-topbar-center">
+        <h1 class="restaurants-topbar-title">Selecciona un restaurante</h1>
+      </div>
+      <div class="restaurants-topbar-right">
+        <span class="topbar-user-name" id="restaurants-topbar-name"></span>
+        <div class="topbar-avatar" id="restaurants-topbar-avatar">U</div>
+        <button class="btn btn-ghost btn-sm" onclick="logout()">🚪 Salir</button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="restaurants-content">
+      <div class="restaurants-search-bar">
+        <div class="input-wrapper" style="flex:1; max-width:420px;">
+          <span class="input-icon">🔍</span>
+          <input type="text" id="rest-search" class="form-input" placeholder="Buscar por nombre, cocina o dirección..." oninput="renderRestaurantsList()" />
+        </div>
+        <select id="rest-status-filter" class="form-input compact" onchange="renderRestaurantsList()">
+          <option value="all">Todos los estados</option>
+          <option value="open">Abiertos</option>
+          <option value="closed">Cerrados</option>
+        </select>
+      </div>
+      <div class="restaurants-list" id="restaurants-list">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
      LOGIN PAGE
 ═══════════════════════════════════════════════ -->
 <div id="page-login" class="page">
@@ -494,6 +535,7 @@
         <button class="menu-toggle" onclick="toggleSidebar('client-sidebar')">☰</button>
         <div class="topbar-left">
           <h2 class="topbar-title" id="client-page-title">Disponibilidad</h2>
+          <div class="restaurant-breadcrumb" id="client-restaurant-breadcrumb" style="display:none"></div>
         </div>
         <div class="topbar-right">
           <div class="topbar-date" id="topbar-date"></div>
@@ -672,6 +714,10 @@
           <span class="nav-item-icon">📈</span>
           <span>Analíticas</span>
         </a>
+        <a href="#" class="nav-item" data-tab="admin-restaurants" onclick="switchTab(this, 'admin')">
+          <span class="nav-item-icon">🍽️</span>
+          <span>Restaurantes</span>
+        </a>
       </nav>
       <div class="sidebar-footer">
         <button class="btn btn-ghost btn-full" onclick="logout()">
@@ -686,6 +732,7 @@
         <button class="menu-toggle" onclick="toggleSidebar('admin-sidebar')">☰</button>
         <div class="topbar-left">
           <h2 class="topbar-title" id="admin-page-title">Dashboard</h2>
+          <div class="restaurant-breadcrumb" id="admin-restaurant-breadcrumb" style="display:none"></div>
         </div>
         <div class="topbar-right">
           <div class="topbar-date"></div>
@@ -809,13 +856,23 @@
         </div>
       </div>
 
+      <!-- Tab: Admin Restaurants -->
+      <div class="tab-content" id="tab-admin-restaurants">
+        <div class="content-header-row">
+          <div>
+            <h3>Gestión de restaurantes</h3>
+            <p>Administra todos los restaurantes del sistema</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openRestaurantModal()">
+            ➕ Nuevo restaurante
+          </button>
+        </div>
+        <div class="rest-admin-grid" id="admin-restaurants-grid"></div>
+      </div>
+
     </main>
   </div>
 </div>
-
-<!-- ═══════════════════════════════════════════════
-     MODALS
-═══════════════════════════════════════════════ -->
 
 <!-- Cancel Reservation Modal -->
 <div class="modal-overlay" id="modal-cancel" onclick="closeModal('modal-cancel')">
@@ -939,6 +996,82 @@
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-reassign')">Cancelar</button>
       <button class="btn btn-primary" onclick="confirmReassign()">Reasignar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Restaurant Create/Edit Modal -->
+<div class="modal-overlay" id="modal-restaurant" onclick="closeModal('modal-restaurant')">
+  <div class="modal modal-lg modal-xl" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 class="modal-title" id="restaurant-modal-title">Nuevo restaurante</h3>
+      <button class="modal-close" onclick="closeModal('modal-restaurant')">✕</button>
+    </div>
+    <form id="restaurant-form" onsubmit="saveRestaurant(event)">
+      <input type="hidden" id="rest-id" />
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Nombre del restaurante</label>
+          <input type="text" id="rest-modal-name" class="form-input" placeholder="Ej: La Paloma" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tipo de cocina</label>
+          <input type="text" id="rest-modal-cuisine" class="form-input" placeholder="Ej: Italiana, Fusión…" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Descripción corta</label>
+        <textarea id="rest-modal-description" class="form-input" rows="2" placeholder="Describe el restaurante brevemente…" required></textarea>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Dirección</label>
+          <input type="text" id="rest-modal-address" class="form-input" placeholder="Cra. 13 #85-46, Bogotá" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Horario</label>
+          <input type="text" id="rest-modal-schedule" class="form-input" placeholder="Lun–Vie 12:00–22:00" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">URL de imagen</label>
+        <div class="input-wrapper">
+          <span class="input-icon">🖼️</span>
+          <input type="url" id="rest-modal-image" class="form-input" placeholder="https://…" oninput="previewRestImage()" />
+        </div>
+        <img id="rest-preview-img" src="" alt="Vista previa" class="rest-img-preview" style="display:none" />
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Estado</label>
+          <select id="rest-modal-status" class="form-input" required>
+            <option value="open">Abierto</option>
+            <option value="closed">Cerrado</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Calificación (1–5)</label>
+          <input type="number" id="rest-modal-rating" class="form-input" min="1" max="5" step="0.1" value="4.5" required />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeModal('modal-restaurant')">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar restaurante</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Delete Restaurant Confirm Modal -->
+<div class="modal-overlay" id="modal-delete-restaurant" onclick="closeModal('modal-delete-restaurant')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-icon warning">🗑️</div>
+    <h3 class="modal-title">Eliminar restaurante</h3>
+    <p class="modal-text">¿Estás seguro de que deseas eliminar <strong id="delete-rest-name"></strong>? Esta acción no se puede deshacer.</p>
+    <input type="hidden" id="delete-rest-id" />
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-delete-restaurant')">Cancelar</button>
+      <button class="btn btn-danger" onclick="confirmDeleteRestaurant()">Sí, eliminar</button>
     </div>
   </div>
 </div>
